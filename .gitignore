@@ -1,0 +1,96 @@
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Datasets and training artifacts
+runs/
+datasets/
+data/VisDrone/
+Code/experiments/
+Code/slurm_logs/
+.ultralytics_config/
+.matplotlib/
+*.zip
+*.tar
+*.tar.gz
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local historical runtimes and experiment data, retained after consolidation.
+/.worktrees/
+/archive/
+/experiments/
+/model_releases/
+/reference_frame/
+/.slurm_submit.lock
+
+# Third-party material kept locally, not redistributed.
+/Papers/
+/Reference_Frame/
+
+# Local diagnostics and superseded launchers from earlier experiments.
+/Code/diagnostics/
+/Code/validation_repeats/
+/Code/scripts/
+/Code/README_SLURM.md
+/Code/download_dataset.py
+/Code/eval_test*.py
+/Code/eval_test*.slurm
+/Code/train_mcruod_raw.*
+/Code/train_2gpu.slurm
+/Code/train_40gb.slurm
+/Code/train_adazoom_fixed.slurm
+/Code/train_causaluav_v2.slurm
+/Code/train_champion_v2.slurm
+/Code/train_joint_adazoom_nocrop_loss_1536_2gpu.slurm
+/Code/train_mcr_uod_reproduction.slurm
+/Code/train_uncertainty_fast.slurm
+/Code/train_yolov8x_baseline.slurm
+/Code/train_yolov8x_uncertainty.slurm
+/Code/val.slurm
+/Code/ultralytics/cfg/models/v8/yolov8x-worldv2-jointzoom-nocrop-loss.yaml
+/Code/run_metadata/causaluav_joint_adazoom_*.json
+/Code/run_metadata/mcr_uod_replica_*.json
+/Code/run_metadata/ocr1_zoom_diagnose_*.json
+
+# Manuscript, legacy experiments and agent instructions are kept locally only.
+/CVPR2027/
+/legacy/
+/AGENTS.md

@@ -1,0 +1,6 @@
+{
+  "complete": true,
+  "job": 110716,
+  "evaluator": "Ultralytics-local-sampler109778",
+  "comparison": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/comparison.json"
+}

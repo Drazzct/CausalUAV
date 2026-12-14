@@ -1,0 +1,12 @@
+{
+  "name": "official_visdrone_20261021_113851",
+  "snapshot": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/experiments/official_visdrone_20261021_113851",
+  "output": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/runs/official_visdrone_20261021_113851",
+  "script": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/experiments/official_visdrone_20261021_113851/official_eval.slurm",
+  "toolkit_commit": "005445782213e20cb91bc50a597db3dd949e749a",
+  "stdout": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/slurm_logs/official_visdrone_20261021_113851.out",
+  "stderr": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/slurm_logs/official_visdrone_20261021_113851.err",
+  "job": 109952,
+  "gpus": 0,
+  "submission": "submitted"
+}

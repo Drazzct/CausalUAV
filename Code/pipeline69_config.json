@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "name": "hraf69_calibration_fusion",
+  "detector": {
+    "checkpoint": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-region-refinement/Code/artifacts/source_best_map50.pt",
+    "sha256": "de878db0409427fd52ec56e51faa930ec9505370240b2c243562bd5b89eb7519"
+  },
+  "cache": {
+    "train": {
+      "manifest": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/runs/prenms_export_109219/train/manifest.json",
+      "manifest_sha256": "fd8c71555a5a6940d87891702c935394e0a06249f03103e5209baad8229d69c1",
+      "cache": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/runs/prenms_export_109219/train/predictions.jsonl",
+      "cache_sha256": "4a68a72c0d29adcaadffa4243475c64139d1015d0e78a4b71016a6a9dce42c94"
+    },
+    "val": {
+      "manifest": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/runs/prenms_export_109219/val/manifest.json",
+      "manifest_sha256": "ba8755451e8a43ccb889127f92d12dee9a8b59ab28415b750fa0578574f792ed",
+      "cache": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/runs/prenms_export_109219/val/predictions.jsonl",
+      "cache_sha256": "a153cc1cf600128ced3f871cb2274b74cb052ebba029f8ae5e6bb4d304d99dcc"
+    }
+  },
+  "models": {
+    "foreground_quality": {
+      "path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/artifacts/pipeline69/foreground_quality_c1e7a11d14eeb0b8c6db8930c328cda200695cfc5d216f3e075f49195b8a05f5.pt",
+      "sha256": "c1e7a11d14eeb0b8c6db8930c328cda200695cfc5d216f3e075f49195b8a05f5"
+    },
+    "class_logits": {
+      "path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/artifacts/pipeline69/class_logits_d9c86a2c5493fcf26933d90a2a0c4d1ca1e31457363de3d35e27fe9852a86cf2.pt",
+      "sha256": "d9c86a2c5493fcf26933d90a2a0c4d1ca1e31457363de3d35e27fe9852a86cf2"
+    }
+  },
+  "feature_recipe": {
+    "cluster_iou": 0.85,
+    "uncertain_entropy": 0.5,
+    "consensus_min": 0.65,
+    "consensus_margin": 0.15,
+    "reliability_floor": 0.1,
+    "score_penalty": 0.5,
+    "conf": 0.2,
+    "final_iou": 0.5,
+    "max_det": 300,
+    "pool": "reliability",
+    "policy": "all",
+    "full_prior": 1.5,
+    "crop_prior": 1.0,
+    "use_rerank": true
+  },
+  "calibration": {
+    "epochs": 12,
+    "batch": 4096,
+    "lr0": 0.001,
+    "lrf": 0.1,
+    "weight_decay": 0.0001,
+    "seed": 2026
+  },
+  "reference_policy": {
+    "fg_alpha": 0.65,
+    "cls_alpha": 0.25,
+    "vote_alpha": 0.8,
+    "vote_iou": 0.6,
+    "geometry": "coupled",
+    "nms_iou": 0.5,
+    "max_det": 1000
+  },
+  "expected_reference": {
+    "AP50": 0.694409610542973,
+    "AP75": 0.5302599310893286,
+    "AP50_95": 0.4809616429086083
+  },
+  "search": {
+    "min_delta_pp": 0.01,
+    "max_rounds": 1,
+    "stop_on_first_gain": true,
+    "validation_used_for_stopping_and_promotion": true,
+    "independent_test": false,
+    "rounds": [
+      {
+        "name": "controlled_class_reassignment",
+        "evaluate_nonidentity_control": true,
+        "changes": [
+          {
+            "reassignment": {
+              "prob_min": 0.95,
+              "margin_min": 0.6,
+              "fg_min": 0.9,
+              "raw_min": 0.1,
+              "logit_gap_max": 1.0,
+              "require_cross_view": false,
+              "cross_iou": 0.6,
+              "cross_prob_min": 0.7
+            }
+          },
+          {
+            "reassignment": {
+              "prob_min": 0.9,
+              "margin_min": 0.5,
+              "fg_min": 0.85,
+              "raw_min": 0.05,
+              "logit_gap_max": 2.0,
+              "require_cross_view": false,
+              "cross_iou": 0.6,
+              "cross_prob_min": 0.7
+            }
+          },
+          {
+            "reassignment": {
+              "prob_min": 0.85,
+              "margin_min": 0.4,
+              "fg_min": 0.8,
+              "raw_min": 0.03,
+              "logit_gap_max": 2.5,
+              "require_cross_view": false,
+              "cross_iou": 0.6,
+              "cross_prob_min": 0.7
+            }
+          },
+          {
+            "reassignment": {
+              "prob_min": 0.8,
+              "margin_min": 0.3,
+              "fg_min": 0.8,
+              "raw_min": 0.03,
+              "logit_gap_max": 3.0,
+              "require_cross_view": true,
+              "cross_iou": 0.6,
+              "cross_prob_min": 0.7
+            }
+          },
+          {
+            "reassignment": {
+              "prob_min": 0.75,
+              "margin_min": 0.25,
+              "fg_min": 0.75,
+              "raw_min": 0.02,
+              "logit_gap_max": 3.0,
+              "require_cross_view": false,
+              "cross_iou": 0.6,
+              "cross_prob_min": 0.7
+            }
+          }
+        ]
+      }
+    ],
+    "validation_used_for_search_centers": true
+  },
+  "adopted_bundle": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-train-uncertainty/Code/runs/pipeline69_109238/best_bundle.json",
+  "diagnostics": {
+    "enabled": false,
+    "splits": [
+      "train_tune",
+      "val"
+    ],
+    "match_iou": 0.5,
+    "near_iou": 0.1,
+    "fp_ignore_ioa": 0.5
+  }
+}

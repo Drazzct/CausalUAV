@@ -1,0 +1,178 @@
+{
+  "name": "hraf_sampler_pretrained_x1536_b8_20261020_191442",
+  "code": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code",
+  "profiles": {
+    "A": {
+      "lr0": 0.001,
+      "warmup_bias_lr": 0.1,
+      "mixup": 0.4
+    },
+    "B": {
+      "lr0": 0.001,
+      "warmup_bias_lr": 0.0,
+      "mixup": 0.4
+    },
+    "C": {
+      "lr0": 0.001,
+      "warmup_bias_lr": 0.0,
+      "mixup": 0.0
+    },
+    "D": {
+      "lr0": 0.0005,
+      "warmup_bias_lr": 0.0,
+      "mixup": 0.4
+    },
+    "E": {
+      "lr0": 0.002,
+      "warmup_bias_lr": 0.0,
+      "mixup": 0.4
+    }
+  },
+  "initial": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf/Code/yolov8x-hrcd1-init.pt",
+  "initial_sha256": "53a00dd352d8bf1242d46e62b290655704963070a62a5cbc39e2c07cc0c478cf",
+  "outputs": {
+    "A": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/runs/hraf_sampler_pretrained_x1536_b8_20261020_191442"
+  },
+  "checkpoint_fitness": "0.5*FULL_AP50+0.5*FULL_AP50_95",
+  "uncertainty_checkpoint": "best_map50.pt (FULL FP32 AP50)",
+  "policy": {
+    "fg_alpha": 0.65,
+    "cls_alpha": 0.25,
+    "vote_alpha": 0.8,
+    "vote_iou": 0.6,
+    "geometry": "coupled",
+    "nms_iou": 0.5,
+    "max_det": 1000,
+    "reassignment": null
+  },
+  "reference_metrics": {
+    "AP50": 0.694409610542973,
+    "AP75": 0.5302599310893286,
+    "AP50_95": 0.4809616429086083
+  },
+  "resources": {
+    "partition": "convergence",
+    "gpus_per_job": 2,
+    "gpu_type": "a100_7g.80gb",
+    "cpus": 16,
+    "memory_gb": 96,
+    "time_hours": 24
+  },
+  "phases": [
+    "unit_and_ddp_checks",
+    "gpu_preflight",
+    "fresh_75_epoch_training",
+    "train_val_export",
+    "train_only_calibration",
+    "fixed_uncertainty_validation"
+  ],
+  "validation_independent_test": false,
+  "experiment": "fresh pretrained plus 50% small/rare-object source-image crop sampling",
+  "original_suite_sha256": "1cbd1d6042d69e72119d1ad09ae3c6e2b3efd11e2f5477f67968213536233385",
+  "reference_control_job": 109242,
+  "sampling": {
+    "probability": 0.5,
+    "native_sizes": [
+      768,
+      1024
+    ],
+    "short_side_after_full_resize_lt": 16,
+    "targeted_crop_fraction": 0.75,
+    "weight": "sqrt(max TRAIN count/class count), clipped at3",
+    "resized_before_mosaic": true,
+    "enabled_epochs": "1-75",
+    "final_image_fraction_not_guaranteed_with_mosaic": true
+  },
+  "pretrained_not_finetuned": true,
+  "backbone_frozen": false,
+  "recipe": {
+    "model": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/ultralytics/cfg/models/v8/yolov8x-worldv2-hraf-p2.yaml",
+    "pretrained": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf/Code/yolov8x-hrcd1-init.pt",
+    "data": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/ultralytics/data/VisDrone.yaml",
+    "project": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-sampler-pretrained/Code/runs/hraf_sampler_pretrained_x1536_b8_20261020_191442",
+    "name": "detector",
+    "exist_ok": false,
+    "epochs": 75,
+    "batch": 8,
+    "imgsz": 1536,
+    "device": "0,1",
+    "workers": 8,
+    "seed": 0,
+    "deterministic": true,
+    "optimizer": "AdamW",
+    "lrf": 0.01,
+    "cos_lr": false,
+    "momentum": 0.937,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "weight_decay": 0.0005,
+    "nbs": 64,
+    "mosaic": 1.0,
+    "copy_paste": 0.0,
+    "close_mosaic": 10,
+    "scale": 0.5,
+    "translate": 0.1,
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "amp": true,
+    "cache": false,
+    "conf": 0.2,
+    "iou": 0.5,
+    "max_det": 300,
+    "box": 7.5,
+    "cls": 0.5,
+    "dfl": 1.5,
+    "save": true,
+    "save_period": -1,
+    "patience": 100,
+    "plots": false,
+    "val": true,
+    "lr0": 0.001,
+    "warmup_bias_lr": 0.1,
+    "mixup": 0.4
+  },
+  "causal_dictionary": "same initialization and memory behavior as sealed control A",
+  "augmentation": "unchanged control A: mosaic1 first65epochs, mixup.4, scale.5; last10 no mosaic/mixup",
+  "attribution_limit": "versus control A, this adds both crop exposure and small/class-balanced target selection; not pure rare-class weighting ablation",
+  "matched_control": {
+    "job": 109242,
+    "comparison": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-training-sweep/Code/runs/recipe_sweep/hraf_train_sweep_20261018_155235_A/comparison.json",
+    "sha256": "5bd5c9b12084f2c6034c3d79ac3634b50bafd4aa20c8715b3393822d6aa966ae",
+    "full": {
+      "AP50": 0.6774621115890558,
+      "AP75": 0.5229180193237853,
+      "AP50_95": 0.4726154749868432,
+      "per_class_AP50": {
+        "pedestrian": 0.7776594337982052,
+        "people": 0.692064795610018,
+        "bicycle": 0.5544442173680186,
+        "car": 0.9152265073014936,
+        "van": 0.670383441593589,
+        "truck": 0.6593961944283169,
+        "tricycle": 0.5830232562642712,
+        "awning-tricycle": 0.3524230070576623,
+        "bus": 0.8195695599213186,
+        "motor": 0.7504307025476631
+      }
+    },
+    "full_crop_uncertainty": {
+      "AP50": 0.6901105664215589,
+      "AP75": 0.5287293116988749,
+      "AP50_95": 0.47825579914078764,
+      "per_class_AP50": {
+        "pedestrian": 0.7971863926642462,
+        "people": 0.7053142525824525,
+        "bicycle": 0.569502943501596,
+        "car": 0.9223001605949664,
+        "van": 0.6788948825143951,
+        "truck": 0.6565918973195038,
+        "tricycle": 0.5984483501049338,
+        "awning-tricycle": 0.37578972919544384,
+        "bus": 0.8326023702574873,
+        "motor": 0.7644746854805637
+      }
+    }
+  }
+}

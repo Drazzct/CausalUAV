@@ -1,0 +1,64 @@
+{
+  "checkpoint": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-region-refinement/Code/artifacts/source_best_map50.pt",
+  "sha256": "de878db0409427fd52ec56e51faa930ec9505370240b2c243562bd5b89eb7519",
+  "source_path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-object-aware-crop/Code/runs/crop_policy/hraf_policy_object_x1536_b8_20261016_v2/weights/best_map50.pt",
+  "source_job": 108938,
+  "source_epoch": 8,
+  "metrics": {
+    "epoch": 8,
+    "AP50": 0.6866274633929068,
+    "AP75": 0.5205949008948558,
+    "AP50_95": 0.47457433421325335,
+    "fitness": 0.5806008988030801,
+    "seconds": 108.1477378886193,
+    "crop_count": 1172,
+    "cap_reached_images": 4,
+    "cropped_seconds": 87.86264368705451,
+    "images": 548,
+    "instances": 38759,
+    "protocol": {
+      "full_image": true,
+      "crop": 768,
+      "overlap": 0.2,
+      "imgsz": 1536,
+      "conf": 0.2,
+      "iou": 0.5,
+      "max_det": 300,
+      "half": false
+    },
+    "full_fp32": {
+      "AP50": 0.6776269783005252,
+      "AP75": 0.5161693690362795,
+      "AP50_95": 0.4704673987611134,
+      "fitness": 0.5740471885308193,
+      "seconds": 20.202588486485183,
+      "crop_count": 0,
+      "cap_reached_images": 3,
+      "cropped_seconds": 0.0,
+      "images": 548,
+      "instances": 38759,
+      "protocol": {
+        "full_image": true,
+        "crop": 0,
+        "overlap": 0.2,
+        "imgsz": 1536,
+        "conf": 0.2,
+        "iou": 0.5,
+        "max_det": 300,
+        "half": false
+      }
+    },
+    "wiou_mean": 0.6188536286354065,
+    "wiou_updates": 6472
+  },
+  "wiou_mean": 0.6188536286354065,
+  "wiou_updates": 6472,
+  "optimizer_restored": false,
+  "initialization": "Selected trained EMA weights; new optimizer and EMA schedule; preserve WIoU state",
+  "classifier_pretrained": {
+    "path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-region-refinement/Code/artifacts/resnet50-0676ba61.pth",
+    "sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a",
+    "source": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+    "weights": "torchvision ResNet50 IMAGENET1K_V1"
+  }
+}

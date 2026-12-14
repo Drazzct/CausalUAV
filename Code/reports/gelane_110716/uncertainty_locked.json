@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "source_sha256": "5c1fafb2e83ef1d96ea6e474824de11aceb37a6014e76dee0fdd709478d6ed4e",
+  "models": {
+    "foreground_quality": {
+      "path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/calibration_fit/foreground_quality.pt",
+      "sha256": "03bd0d63b9544070d93542dfd0174d92c05607ab3c0addebe0e803a80beb0eda",
+      "best_train_holdout_loss": 0.40487291714403956
+    },
+    "class_logits": {
+      "path": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/calibration_fit/class_logits.pt",
+      "sha256": "96557d73d364d6820776ea53417887276cb4d314cb69a93216f0e80d1c29d733",
+      "best_train_holdout_loss": 0.18539149708060296
+    }
+  },
+  "policy": {
+    "fg_alpha": 0.65,
+    "cls_alpha": 0.25,
+    "vote_alpha": 0.8,
+    "vote_iou": 0.6,
+    "geometry": "coupled",
+    "nms_iou": 0.5,
+    "max_det": 1000,
+    "reassignment": null
+  },
+  "calibration_epoch_selection_split": "train_tune_groups",
+  "normalization_and_gradients_split": "train_fit_groups",
+  "inference_policy_fixed_across_runs": true,
+  "validation_used_to_fit_calibration": false,
+  "policy_predeclared_suite_sha256": "ba20d6cc9552745364b5b987e671ec0e92253a0739b54af93f7a91cc2116d915"
+}

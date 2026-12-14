@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "profile": "A",
+  "job": "110716",
+  "source": {
+    "checkpoint": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/inference_best_map50.pt",
+    "sha256": "5c1fafb2e83ef1d96ea6e474824de11aceb37a6014e76dee0fdd709478d6ed4e",
+    "training_checkpoint": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/detector/weights/best_map50.pt",
+    "training_checkpoint_sha256": "7d350b2be7bdf8e1a94870dfe6dd9ed1989130547d3cb0833d50dd8a6c6ee86b",
+    "selection": {
+      "criterion": "FULL_AP50",
+      "epoch": 63,
+      "AP50": 0.6969670820399486,
+      "AP75": 0.5522372829011231,
+      "AP50_95": 0.49294232213502126,
+      "fitness": 0.5949547020874849,
+      "seconds": 25.634820509003475,
+      "images": 548,
+      "objects": 38759,
+      "protocol": {
+        "imgsz": 1536,
+        "conf": 0.2,
+        "iou": 0.5,
+        "max_det": 300,
+        "half": false,
+        "full_image": true
+      }
+    },
+    "profile": "A"
+  },
+  "initial_sha256": "53a00dd352d8bf1242d46e62b290655704963070a62a5cbc39e2c07cc0c478cf",
+  "full": {
+    "AP50": 0.6969670820399486,
+    "AP75": 0.5522372829011231,
+    "AP50_95": 0.49294232213502126,
+    "per_class_AP50": {
+      "pedestrian": 0.7890689941477886,
+      "people": 0.7080190230042339,
+      "bicycle": 0.5725870823707042,
+      "car": 0.9197440896524578,
+      "van": 0.6979712477208714,
+      "truck": 0.6825282117593164,
+      "tricycle": 0.6005970186401512,
+      "awning-tricycle": 0.39384266952898006,
+      "bus": 0.8481247243460371,
+      "motor": 0.7571877592289453
+    }
+  },
+  "full_crop": {
+    "AP50": 0.7060912710450316,
+    "AP75": 0.5530367630657859,
+    "AP50_95": 0.49687651617136097,
+    "per_class_AP50": {
+      "pedestrian": 0.8045764235908859,
+      "people": 0.7184038728131362,
+      "bicycle": 0.5881022833958359,
+      "car": 0.922071856863849,
+      "van": 0.7033754602879565,
+      "truck": 0.6763237223045391,
+      "tricycle": 0.6076415241939768,
+      "awning-tricycle": 0.40448782490080654,
+      "bus": 0.867815477851856,
+      "motor": 0.7681142642474732
+    }
+  },
+  "full_crop_uncertainty": {
+    "AP50": 0.7124914122576577,
+    "AP75": 0.5617945228715151,
+    "AP50_95": 0.5018891268740794,
+    "per_class_AP50": {
+      "pedestrian": 0.8077763053071568,
+      "people": 0.7231130863813434,
+      "bicycle": 0.5994009871317096,
+      "car": 0.9257906127456467,
+      "van": 0.7106482282013722,
+      "truck": 0.6875103313850734,
+      "tricycle": 0.6137430993269367,
+      "awning-tricycle": 0.4157617289711856,
+      "bus": 0.8676860368572898,
+      "motor": 0.7734837062688631
+    }
+  },
+  "baseline_reference": {
+    "AP50": 0.6995382361166278,
+    "AP75": 0.5430822063188054,
+    "AP50_95": 0.48881329139400004,
+    "per_class_AP50": {
+      "pedestrian": 0.8044005505014926,
+      "people": 0.720893291292476,
+      "bicycle": 0.584935270320684,
+      "car": 0.9233015796986628,
+      "van": 0.6933410829645799,
+      "truck": 0.6579669926816831,
+      "tricycle": 0.6038744081935068,
+      "awning-tricycle": 0.38395918148584207,
+      "bus": 0.8504124657599575,
+      "motor": 0.7722975382673923
+    }
+  },
+  "delta_pipeline_reference_AP50_pp": 1.2953176141029865,
+  "pipeline_bundle": "/home/buiminhquan/CausalUAV/.worktrees/hrcd-hraf-gelan-e-backbone/Code/runs/hraf_gelane_sampler_x1536_b8_20261024_033259/pipeline/best_bundle.json",
+  "policy": {
+    "fg_alpha": 0.65,
+    "cls_alpha": 0.25,
+    "vote_alpha": 0.8,
+    "vote_iou": 0.6,
+    "geometry": "coupled",
+    "nms_iou": 0.5,
+    "max_det": 1000,
+    "reassignment": null
+  },
+  "validation_protocol": {
+    "imgsz": 1536,
+    "conf": 0.2,
+    "iou": 0.5,
+    "half": false,
+    "full_max_det": 300,
+    "crop": 768,
+    "overlap": 0.2,
+    "final_fusion_max_det": 1000
+  },
+  "calibration_train_only": true,
+  "independent_test": false,
+  "full_selection_reproduction_delta_AP50_pp": 0.0
+}

@@ -1,0 +1,8 @@
+{
+  "fit_images": 4373,
+  "tune_images": 2098,
+  "fit_valid": 751490,
+  "tune_valid": 363379,
+  "fit_foreground": 685168,
+  "tune_foreground": 331832
+}

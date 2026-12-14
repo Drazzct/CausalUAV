@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "tests": 20,
+  "command": "python -B -m unittest test_gelan test_sampler_fresh test_recipe_sweep -q",
+  "author_block_forward_backward_parity": true,
+  "shell_syntax": true,
+  "python_syntax": true,
+  "full_model_gpu_preflight": "deferred to allocation",
+  "time": 1792805362.0693977,
+  "optional_dependency_source": "Existing baseline assets/pydeps, used only in isolated official-backbone extraction",
+  "official_deserialization_import_gate": "passed with existing baseline optional dependencies"
+}
